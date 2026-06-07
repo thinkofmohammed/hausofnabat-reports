@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Haus of Nabat — Meta Ads Report | May 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --coral: #FF6B6B;
+    --violet: #7C3AED;
+    --violet-light: #EDE9FE;
+    --teal: #0D9488;
+    --teal-light: #CCFBF1;
+    --amber: #F59E0B;
+    --amber-light: #FEF3C7;
+    --rose: #EC4899;
+    --rose-light: #FCE7F3;
+    --sky: #0EA5E9;
+    --sky-light: #E0F2FE;
+    --emerald: #10B981;
+    --emerald-light: #D1FAE5;
+    --orange: #F97316;
+    --orange-light: #FFEDD5;
+    --page-bg: #FAFAF8;
+    --white: #FFFFFF;
+    --text-dark: #1C1917;
+    --text-mid: #44403C;
+    --text-muted: #78716C;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--page-bg);
+    color: var(--text-dark);
+    min-height: 100vh;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #7C3AED 0%, #EC4899 50%, #F97316 100%);
+    padding: 56px 48px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-circles {
+    position: absolute; top: -80px; right: -80px;
+    width: 400px; height: 400px; border-radius: 50%;
+    border: 60px solid rgba(255,255,255,0.08);
+  }
+  .hero-circles2 {
+    position: absolute; bottom: -60px; left: 30%;
+    width: 220px; height: 220px; border-radius: 50%;
+    border: 40px solid rgba(255,255,255,0.06);
+  }
+  .hero-eyebrow {
+    font-size: 11px; letter-spacing: 5px; text-transform: uppercase;
+    color: rgba(255,255,255,0.7); margin-bottom: 10px; font-weight: 500;
+  }
+  .hero-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px; font-weight: 900; color: #fff;
+    line-height: 1.05; margin-bottom: 8px;
+  }
+  .hero-tagline {
+    font-size: 15px; color: rgba(255,255,255,0.75); font-weight: 400; margin-bottom: 20px;
+  }
+  .hero-period {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 30px; padding: 6px 18px;
+    font-size: 12px; color: #fff; font-weight: 500; letter-spacing: 1px;
+  }
+  .hero-period svg { width: 14px; height: 14px; opacity: 0.8; }
+
+  /* ── BRAG BANNER ── */
+  .brag {
+    background: linear-gradient(90deg, #7C3AED 0%, #EC4899 100%);
+    padding: 28px 48px;
+  }
+  .brag p {
+    font-size: 16px; color: rgba(255,255,255,0.92); line-height: 1.75; font-weight: 400;
+  }
+  .brag strong { color: #fff; font-weight: 700; }
+
+  /* ── MAIN BODY ── */
+  .body { padding: 40px 48px; }
+
+  /* ── SECTION LABEL — enlarged & more prominent ── */
+  .section-label {
+    font-size: 15px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-dark);
+    font-weight: 700;
+    margin-bottom: 20px;
+    margin-top: 44px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::after {
+    content: ''; flex: 1; height: 2px;
+    background: linear-gradient(90deg, #E7E5E4 0%, transparent 100%);
+  }
+
+  /* ── STAT CARDS ── */
+  .stats-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+  }
+  .stat-card {
+    border-radius: 16px; padding: 22px 20px;
+    position: relative; overflow: hidden;
+  }
+  .stat-card-label {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    font-weight: 600; margin-bottom: 8px; opacity: 0.75;
+  }
+  .stat-card-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px; font-weight: 700; line-height: 1;
+  }
+  .stat-card-sub { font-size: 12px; margin-top: 5px; opacity: 0.65; font-weight: 400; }
+  .stat-card.span2 { grid-column: span 2; }
+  .stat-card.span2 .stat-card-value { font-size: 44px; }
+
+  .c-violet { background: var(--violet-light); color: #3B0D8A; }
+  .c-violet .stat-card-value { color: var(--violet); }
+  .c-rose   { background: var(--rose-light);   color: #831843; }
+  .c-rose   .stat-card-value { color: var(--rose); }
+  .c-teal   { background: var(--teal-light);   color: #134E4A; }
+  .c-teal   .stat-card-value { color: var(--teal); }
+  .c-amber  { background: var(--amber-light);  color: #451A03; }
+  .c-amber  .stat-card-value { color: var(--amber); }
+  .c-sky    { background: var(--sky-light);    color: #0C4A6E; }
+  .c-sky    .stat-card-value { color: var(--sky); }
+  .c-emerald{ background: var(--emerald-light);color: #064E3B; }
+  .c-emerald .stat-card-value { color: var(--emerald); }
+  .c-orange { background: var(--orange-light); color: #431407; }
+  .c-orange  .stat-card-value { color: var(--orange); }
+
+  /* corner decoration */
+  .stat-card::after {
+    content: ''; position: absolute; bottom: -20px; right: -20px;
+    width: 80px; height: 80px; border-radius: 50%;
+    background: rgba(255,255,255,0.35);
+  }
+
+  /* ── AUDIENCE ROW ── */
+  .audience-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .aud-card {
+    background: var(--white); border: 1.5px solid #E7E5E4;
+    border-radius: 16px; padding: 24px;
+  }
+  .aud-title {
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--text-muted); font-weight: 600; margin-bottom: 18px;
+  }
+
+  /* gender */
+  .gender-wrap { display: flex; align-items: center; gap: 0; }
+  .gender-block { flex: 1; text-align: center; padding: 8px; }
+  .gender-pct {
+    font-family: 'Playfair Display', serif; font-size: 48px; font-weight: 700; line-height: 1;
+  }
+  .gender-pct.male { color: var(--sky); }
+  .gender-pct.female { color: var(--rose); }
+  .gender-name { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; margin-top: 4px; color: var(--text-muted); font-weight: 600; }
+  .gender-n { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+  .gender-divider { width: 1px; height: 80px; background: #E7E5E4; }
+
+  /* gender bar */
+  .gender-bar-wrap { margin-top: 18px; }
+  .gender-bar-track { height: 8px; background: #F5F4F2; border-radius: 8px; overflow: hidden; display: flex; }
+  .gender-bar-male { height: 100%; background: var(--sky); }
+  .gender-bar-female { height: 100%; background: var(--rose); }
+
+  /* age bars */
+  .age-bar { margin-bottom: 12px; }
+  .age-bar-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+  .age-bar-label { font-size: 12px; color: var(--text-mid); font-weight: 500; }
+  .age-bar-num { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+  .age-bar-track { height: 8px; background: #F5F4F2; border-radius: 8px; overflow: hidden; }
+  .age-bar-fill { height: 100%; border-radius: 8px; transition: width 0.3s ease; }
+
+  /* ── BEST ADS ── */
+  .ads-section { margin-top: 0; }
+  .ad-group {
+    background: var(--white); border: 1.5px solid #E7E5E4;
+    border-radius: 16px; padding: 22px; margin-bottom: 14px;
+  }
+  .ad-group-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .ad-badge {
+    font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;
+    font-weight: 700; border-radius: 20px; padding: 4px 12px;
+  }
+  .badge-product  { background: #EDE9FE; color: #5B21B6; }
+  .badge-comm     { background: #FEF3C7; color: #92400E; }
+  .badge-arch     { background: #CCFBF1; color: #115E59; }
+  .ad-group-name  { font-size: 14px; font-weight: 600; color: var(--text-mid); }
+
+  .ad-links { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .ad-link {
+    display: flex; align-items: center; gap: 10px;
+    padding: 11px 14px; border-radius: 10px; border: 1.5px solid #E7E5E4;
+    text-decoration: none; color: var(--text-mid); font-size: 12px; font-weight: 500;
+    transition: all 0.18s ease;
+    background: #FAFAF8;
+  }
+  .ad-link:hover { border-color: var(--rose); color: var(--rose); background: #FFF0F6; transform: translateY(-1px); }
+  .ad-link-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .ad-link-icon.prod  { background: #EDE9FE; color: var(--violet); }
+  .ad-link-icon.comm  { background: #FEF3C7; color: #B45309; }
+  .ad-link-icon.arch  { background: #CCFBF1; color: var(--teal); }
+  .ad-link-text { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ad-link-arrow { font-size: 13px; opacity: 0.4; flex-shrink: 0; }
+  .ad-link svg { width: 16px; height: 16px; }
+
+  /* ── CTR CALLOUT ── */
+  .ctr-callout {
+    background: linear-gradient(135deg, #7C3AED, #EC4899);
+    border-radius: 16px; padding: 24px 28px;
+    display: flex; align-items: center; gap: 24px; margin-top: 14px;
+  }
+  .ctr-big {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px; font-weight: 700; color: #fff; white-space: nowrap;
+  }
+  .ctr-text { color: rgba(255,255,255,0.9); font-size: 15px; line-height: 1.7; }
+  .ctr-text strong { color: #fff; font-weight: 700; }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: #1C1917; color: rgba(255,255,255,0.4);
+    text-align: center; padding: 28px 48px;
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+  }
+  .footer span { color: rgba(255,255,255,0.75); }
+
+  /* ── GOVERNORATE MAP ── */
+  .gov-section { margin-top: 0; }
+  .gov-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .gov-card {
+    background: var(--white); border: 1.5px solid #E7E5E4;
+    border-radius: 16px; padding: 20px 18px;
+    position: relative; overflow: hidden;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .gov-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.07); }
+  .gov-rank {
+    font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .gov-name {
+    font-size: 13px; font-weight: 600; color: var(--text-dark); margin-bottom: 10px; line-height: 1.3;
+  }
+  .gov-reach {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px; font-weight: 700; line-height: 1; margin-bottom: 6px;
+  }
+  .gov-bar-wrap { margin-top: 10px; }
+  .gov-bar-track { height: 5px; background: #F0EEE9; border-radius: 5px; overflow: hidden; }
+  .gov-bar-fill { height: 100%; border-radius: 5px; }
+  .gov-pct { font-size: 11px; color: var(--text-muted); margin-top: 4px; font-weight: 500; }
+
+  .gov-card.rank1 { border-color: #C4B5FD; background: #F5F3FF; }
+  .gov-card.rank1 .gov-rank { color: var(--violet); }
+  .gov-card.rank1 .gov-reach { color: var(--violet); }
+  .gov-card.rank1 .gov-bar-fill { background: var(--violet); }
+
+  .gov-card.rank2 { border-color: #FBCFE8; background: #FFF0F8; }
+  .gov-card.rank2 .gov-rank { color: var(--rose); }
+  .gov-card.rank2 .gov-reach { color: var(--rose); }
+  .gov-card.rank2 .gov-bar-fill { background: var(--rose); }
+
+  .gov-card.rank3 { border-color: #BAE6FD; background: #F0F9FF; }
+  .gov-card.rank3 .gov-rank { color: var(--sky); }
+  .gov-card.rank3 .gov-reach { color: var(--sky); }
+  .gov-card.rank3 .gov-bar-fill { background: var(--sky); }
+
+  .gov-card.rank4 { border-color: #A7F3D0; background: #F0FDF9; }
+  .gov-card.rank4 .gov-rank { color: var(--emerald); }
+  .gov-card.rank4 .gov-reach { color: var(--emerald); }
+  .gov-card.rank4 .gov-bar-fill { background: var(--emerald); }
+
+  .gov-card.rank5 { border-color: #FDE68A; background: #FFFBEB; }
+  .gov-card.rank5 .gov-rank { color: #B45309; }
+  .gov-card.rank5 .gov-reach { color: var(--amber); }
+  .gov-card.rank5 .gov-bar-fill { background: var(--amber); }
+
+  .gov-card.rank6 { border-color: #FED7AA; background: #FFF7ED; }
+  .gov-card.rank6 .gov-rank { color: #9A3412; }
+  .gov-card.rank6 .gov-reach { color: var(--orange); }
+  .gov-card.rank6 .gov-bar-fill { background: var(--orange); }
+
+  .gov-total {
+    margin-top: 14px; background: linear-gradient(135deg, #7C3AED, #EC4899);
+    border-radius: 16px; padding: 20px 24px;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  }
+  .gov-total-label { font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.75); }
+  .gov-total-value { font-family: 'Playfair Display', serif; font-size: 38px; font-weight: 700; color: #fff; }
+  .gov-total-sub { font-size: 13px; color: rgba(255,255,255,0.75); margin-top: 2px; }
+
+  @media (max-width: 640px) {
+    .hero { padding: 36px 24px 32px; }
+    .hero-brand { font-size: 36px; }
+    .body { padding: 24px 20px; }
+    .brag { padding: 20px 24px; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    .stat-card.span2 { grid-column: span 2; }
+    .audience-row { grid-template-columns: 1fr; }
+    .ad-links { grid-template-columns: 1fr; }
+    .ctr-callout { flex-direction: column; gap: 12px; text-align: center; }
+    .footer { padding: 20px 24px; }
+    .gov-grid { grid-template-columns: 1fr 1fr; }
+    .section-label { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-circles"></div>
+  <div class="hero-circles2"></div>
+  <div class="hero-eyebrow">Armada Retail Group — Digital Marketing</div>
+  <div class="hero-brand">Haus of Nabat</div>
+  <div class="hero-tagline">Meta Ads Performance Report</div>
+  <div class="hero-period">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    30 April – 31 May 2026
+  </div>
+</div>
+
+<!-- BRAG BANNER -->
+<div class="brag">
+  <p>
+    This month, your campaigns <strong>dominated the feed.</strong>
+    We put Haus of Nabat in front of over <strong>154,000 unique people</strong>, clocked nearly
+    <strong>half a million impressions</strong>, and converted curious scrollers into
+    <strong>493 qualified leads</strong> — all at a click-through rate more than
+    <strong>2× the industry average.</strong> Your Instagram is growing every single day,
+    and the numbers prove it: people aren't just seeing your brand — <strong>they're stopping for it.</strong>
+  </p>
+</div>
+
+<!-- MAIN BODY -->
+<div class="body">
+
+  <!-- CAMPAIGN OVERVIEW -->
+  <div class="section-label">Campaign Overview</div>
+  <div class="stats-grid">
+
+    <div class="stat-card c-violet span2">
+      <div class="stat-card-label">Total Unique Reach</div>
+      <div class="stat-card-value">154,521</div>
+      <div class="stat-card-sub">Real people who stopped and saw your brand</div>
+    </div>
+
+    <div class="stat-card c-sky">
+      <div class="stat-card-label">Impressions</div>
+      <div class="stat-card-value">467,372</div>
+      <div class="stat-card-sub">Total ad views delivered</div>
+    </div>
+
+    <div class="stat-card c-emerald">
+      <div class="stat-card-label">Link Clicks</div>
+      <div class="stat-card-value">10,550</div>
+      <div class="stat-card-sub">Engaged, curious visitors</div>
+    </div>
+
+    <div class="stat-card c-rose">
+      <div class="stat-card-label">Leads Generated</div>
+      <div class="stat-card-value">493</div>
+      <div class="stat-card-sub">Qualified enquiries captured</div>
+    </div>
+
+    <div class="stat-card c-amber">
+      <div class="stat-card-label">Video Views</div>
+      <div class="stat-card-value">255,444</div>
+      <div class="stat-card-sub">People watched your content</div>
+    </div>
+
+    <div class="stat-card c-teal">
+      <div class="stat-card-label">IG Followers Gained</div>
+      <div class="stat-card-value">+515</div>
+      <div class="stat-card-sub">Organic growth powered by ads</div>
+    </div>
+
+    <div class="stat-card c-orange span2">
+      <div class="stat-card-label">Total Ad Spend</div>
+      <div class="stat-card-value">USD 6,729</div>
+      <div class="stat-card-sub">Every dollar deployed with precision</div>
+    </div>
+
+    <div class="stat-card c-violet">
+      <div class="stat-card-label">Click-Through Rate</div>
+      <div class="stat-card-value">2.26%</div>
+      <div class="stat-card-sub">Industry average is only ~0.9%</div>
+    </div>
+
+  </div>
+
+  <!-- CTR CALLOUT -->
+  <div class="ctr-callout">
+    <div class="ctr-big">2.26%</div>
+    <div class="ctr-text">
+      Your CTR is <strong>2.5× the Meta industry average.</strong>
+      That means your creative isn't just beautiful — it's persuasive.
+      People are actively choosing to click, explore, and engage.
+      That's a benchmark most brands never hit.
+    </div>
+  </div>
+
+  <!-- AUDIENCE BREAKDOWN -->
+  <div class="section-label">Audience Breakdown</div>
+  <div class="audience-row">
+
+    <div class="aud-card">
+      <div class="aud-title">Gender Split</div>
+      <div class="gender-wrap">
+        <div class="gender-block">
+          <div class="gender-pct male">53%</div>
+          <div class="gender-name">Male</div>
+          <div class="gender-n">86,496 people</div>
+        </div>
+        <div class="gender-divider"></div>
+        <div class="gender-block">
+          <div class="gender-pct female">47%</div>
+          <div class="gender-name">Female</div>
+          <div class="gender-n">76,007 people</div>
+        </div>
+      </div>
+      <div class="gender-bar-wrap">
+        <div class="gender-bar-track">
+          <div class="gender-bar-male" style="width: 53%"></div>
+          <div class="gender-bar-female" style="width: 47%"></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-top:6px;">
+          <span style="font-size:11px; color:#0EA5E9; font-weight:600;">Male 53%</span>
+          <span style="font-size:11px; color:#EC4899; font-weight:600;">Female 47%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="aud-card">
+      <div class="aud-title">Age Distribution</div>
+
+      <div class="age-bar">
+        <div class="age-bar-row">
+          <span class="age-bar-label">25–34</span>
+          <span class="age-bar-num">93,302</span>
+        </div>
+        <div class="age-bar-track">
+          <div class="age-bar-fill" style="width:100%; background:#7C3AED;"></div>
+        </div>
+      </div>
+
+      <div class="age-bar">
+        <div class="age-bar-row">
+          <span class="age-bar-label">35–44</span>
+          <span class="age-bar-num">37,868</span>
+        </div>
+        <div class="age-bar-track">
+          <div class="age-bar-fill" style="width:40%; background:#EC4899;"></div>
+        </div>
+      </div>
+
+      <div class="age-bar">
+        <div class="age-bar-row">
+          <span class="age-bar-label">45–54</span>
+          <span class="age-bar-num">15,687</span>
+        </div>
+        <div class="age-bar-track">
+          <div class="age-bar-fill" style="width:17%; background:#0EA5E9;"></div>
+        </div>
+      </div>
+
+      <div class="age-bar">
+        <div class="age-bar-row">
+          <span class="age-bar-label">55–64</span>
+          <span class="age-bar-num">8,195</span>
+        </div>
+        <div class="age-bar-track">
+          <div class="age-bar-fill" style="width:9%; background:#10B981;"></div>
+        </div>
+      </div>
+
+      <div class="age-bar">
+        <div class="age-bar-row">
+          <span class="age-bar-label">65+</span>
+          <span class="age-bar-num">4,327</span>
+        </div>
+        <div class="age-bar-track">
+          <div class="age-bar-fill" style="width:5%; background:#F59E0B;"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- GOVERNORATE REACH -->
+  <div class="section-label">Reach &amp; Leads — As per Governate Wise</div>
+  <div class="gov-section">
+    <div class="gov-grid">
+
+      <div class="gov-card rank1">
+        <div class="gov-rank">#1 Top Governorate</div>
+        <div class="gov-name">Hawalli Governorate</div>
+        <div class="gov-reach">45,867</div>
+        <div class="gov-bar-wrap">
+          <div class="gov-bar-track"><div class="gov-bar-fill" style="width:100%"></div></div>
+          <div class="gov-pct">29.7% of total reach</div>
+        </div>
+        <div style="margin-top:12px; padding-top:12px; border-top:1px solid rgba(124,58,237,0.15); display:flex; align-items:center; justify-content:space-between;">
+          <span style="font-size:10px; letter-spacing:2px; text-transform:uppercase; color:#7C3AED; font-weight:600;">Lead Messages</span>
+          <span style="font-family:'Playfair Display',serif; font-size:22px; font-weight:700; color:#7C3AED;">149</span>
+        </div>
+      </div>
+
+      <div class="gov-card rank2">
+        <div class="gov-rank">#2</div>
+        <div class="gov-name">Ahmadi Governorate</div>
+        <div class="gov-reach">36,859</div>
+        <div class="gov-bar-wrap">
+          <div class="gov-bar-track"><div class="gov-bar-fill" style="width:80%"></div></div>
+          <div class="gov-pct">23.9% of total reach</div>
+        </div>
+        <div style="margin-top:12px; padding-top:12px; border-top:1px solid rgba(236,72,153,0.15); display:flex; align-items:center; justify-content:space-between;">
+          <span style="font-size:10px; letter-spacing:2px; text-transform:uppercase; color:#EC4899; font-weight:600;">Lead Messages</span>
+          <span style="font-family:'Playfair Display',serif; font-size:22px; font-weight:700; color:#EC4899;">79</span>
+        </div>
+      </div>
+
+      <div class="gov-card rank3">
+        <div class="gov-rank">#3</div>
+        <div class="gov-name">Capital Governorate</div>
+        <div class="gov-reach">30,959</div>
+        <div class="gov-bar-wrap">
+          <div class="gov-bar-track"><div class="gov-bar-fill" style="width:67%"></div></div>
+          <div class="gov-pct">20.0% of total reach</div>
+        </div>
+        <div style="margin-top:12px; padding-top:12px; border-top:1px solid rgba(14,165,233,0.15); display:flex; align-items:center; justify-content:space-between;">
+          <span style="font-size:10px; letter-spacing:2px; text-transform:uppercase; color:#0EA5E9; font-weight:600;">Lead Messages</span>
+          <span style="font-family:'Playfair Display',serif; font-size:22px; font-weight:700; color:#0EA5E9;">68</span>
+        </div>
+      </div>
+
+      <div class="gov-card rank4">
+        <div class="gov-rank">#4</div>
+        <div class="gov-name">Farwaniya Governorate</div>
+        <div class="gov-reach">25,081</div>
+        <div class="gov-bar-wrap">
+          <div class="gov-bar-track"><div class="gov-bar-fill" style="width:55%"></div></div>
+          <div class="gov-pct">16.2% of total reach</div>
+        </div>
+        <div style="margin-top:12px; padding-top:12px; border-top:1px solid rgba(16,185,129,0.15); display:flex; align-items:center; justify-content:space-between;">
+          <span style="font-size:10px; letter-spacing:2px; text-transform:uppercase; color:#10B981; font-weight:600;">Lead Messages</span>
+          <span style="font-family:'Playfair Display',serif; font-size:22px; font-weight:700; color:#10B981;">20</span>
+        </div>
+      </div>
+
+      <div class="gov-card rank5">
+        <div class="gov-rank">#5</div>
+        <div class="gov-name">Mubarak Al-Kabeer Governorate</div>
+        <div class="gov-reach">18,018</div>
+        <div class="gov-bar-wrap">
+          <div class="gov-bar-track"><div class="gov-bar-fill" style="width:39%"></div></div>
+          <div class="gov-pct">11.7% of total reach</div>
+        </div>
+        <div style="margin-top:12px; padding-top:12px; border-top:1px solid rgba(245,158,11,0.15); display:flex; align-items:center; justify-content:space-between;">
+          <span style="font-size:10px; letter-spacing:2px; text-transform:uppercase; color:#B45309; font-weight:600;">Lead Messages</span>
+          <span style="font-family:'Playfair Display',serif; font-size:22px; font-weight:700; color:#F59E0B;">124</span>
+        </div>
+      </div>
+
+      <div class="gov-card rank6">
+        <div class="gov-rank">#6</div>
+        <div class="gov-name">Jahra Governorate</div>
+        <div class="gov-reach">13,855</div>
+        <div class="gov-bar-wrap">
+          <div class="gov-bar-track"><div class="gov-bar-fill" style="width:30%"></div></div>
+          <div class="gov-pct">9.0% of total reach</div>
+        </div>
+        <div style="margin-top:12px; padding-top:12px; border-top:1px solid rgba(249,115,22,0.15); display:flex; align-items:center; justify-content:space-between;">
+          <span style="font-size:10px; letter-spacing:2px; text-transform:uppercase; color:#F97316; font-weight:600;">Lead Messages</span>
+          <span style="font-family:'Playfair Display',serif; font-size:22px; font-weight:700; color:#F97316;">53</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- BEST PERFORMING ADS -->
+  <div class="section-label">Best Performing Ads — Click to View Live on Instagram</div>
+  <div class="ads-section">
+
+    <!-- Product -->
+    <div class="ad-group">
+      <div class="ad-group-header">
+        <span class="ad-badge badge-product">Product Ads</span>
+        <span class="ad-group-name">Top performing product creatives</span>
+      </div>
+      <div class="ad-links">
+        <a class="ad-link" href="https://www.instagram.com/p/ClPC8WHMc1o/?igsh=MW40eDY1enJzNWlibQ==" target="_blank">
+          <div class="ad-link-icon prod">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </div>
+          <span class="ad-link-text">Product Ad #1 — View on Instagram</span>
+          <span class="ad-link-arrow">↗</span>
+        </a>
+        <a class="ad-link" href="https://www.instagram.com/p/ClrcMlns0yO/?igsh=MTBhY2twMmRnMjllOA==" target="_blank">
+          <div class="ad-link-icon prod">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </div>
+          <span class="ad-link-text">Product Ad #2 — View on Instagram</span>
+          <span class="ad-link-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Commercial -->
+    <div class="ad-group">
+      <div class="ad-group-header">
+        <span class="ad-badge badge-comm">Commercial Reels</span>
+        <span class="ad-group-name">High-engagement video ads</span>
+      </div>
+      <div class="ad-links">
+        <a class="ad-link" href="https://www.instagram.com/reel/DK495sANir3/?igsh=a3Fnb3R2MzlqdzU4" target="_blank">
+          <div class="ad-link-icon comm">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+          </div>
+          <span class="ad-link-text">Commercial Reel #1 — View on Instagram</span>
+          <span class="ad-link-arrow">↗</span>
+        </a>
+        <a class="ad-link" href="https://www.instagram.com/reel/DPo91ZHjaBX/?igsh=NjF4czQ1aXo0dGNo" target="_blank">
+          <div class="ad-link-icon comm">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+          </div>
+          <span class="ad-link-text">Commercial Reel #2 — View on Instagram</span>
+          <span class="ad-link-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Architecture -->
+    <div class="ad-group">
+      <div class="ad-group-header">
+        <span class="ad-badge badge-arch">Architecture &amp; Interior</span>
+        <span class="ad-group-name">Best visual content from this category</span>
+      </div>
+      <div class="ad-links">
+        <a class="ad-link" href="https://www.instagram.com/reel/DOjZUE3kmQB/?igsh=a3VveHBmdzlyeW9r" target="_blank">
+          <div class="ad-link-icon arch">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <span class="ad-link-text">Architecture Reel #1 — View on Instagram</span>
+          <span class="ad-link-arrow">↗</span>
+        </a>
+        <a class="ad-link" href="https://www.instagram.com/p/DYfXzDQDTv7/?igsh=MTR4bGh5dGQ2aXdsMg==" target="_blank">
+          <div class="ad-link-icon arch">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <span class="ad-link-text">Architecture Post #2 — View on Instagram</span>
+          <span class="ad-link-arrow">↗</span>
+        </a>
+        <a class="ad-link" href="https://www.instagram.com/p/DYpsO-XDZNa/?igsh=MWk0NmE1azdtY2E3MQ==" target="_blank">
+          <div class="ad-link-icon arch">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <span class="ad-link-text">Architecture Post #3 — View on Instagram</span>
+          <span class="ad-link-arrow">↗</span>
+        </a>
+        <a class="ad-link" href="https://www.instagram.com/reel/DYaUDi5tqHT/?igsh=MXVnY3VmZWFjdWtscg==" target="_blank">
+          <div class="ad-link-icon arch">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <span class="ad-link-text">Architecture Reel #4 — View on Instagram</span>
+          <span class="ad-link-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  Prepared by <span>Armada Retail Group — Digital Marketing</span> &nbsp;·&nbsp; May 2026 &nbsp;·&nbsp; Confidential
+</div>
+
+</body>
+</html>
